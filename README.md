@@ -19,7 +19,7 @@ Switch the programming style. Keep the cart. Compare the results.
 |:---:|:---:|
 | <img src="https://images.unsplash.com/photo-1723201977801-788506bb8d99?auto=format&fit=crop&w=900&h=440&q=80" width="460" alt="Desk setup with a monitor, speaker, headphones and keyboard"> | <img src="https://images.unsplash.com/photo-1613732814108-dbbd3dfce162?auto=format&fit=crop&w=900&h=440&q=80" width="460" alt="Headphones beside a keyboard and mouse on a desk"> |
 
-<sub>Illustrative photography, not application screenshots. Photos by [Lasse Jensen](https://unsplash.com/photos/a-computer-desk-with-a-monitor-keyboard-mouse-and-headphones-YhKpsFyH4AY) and [Nubelson Fernandes](https://unsplash.com/photos/black-headphones-on-black-computer-keyboard-OwkVgNw4oD4) on Unsplash. The application uses SVG product icons.</sub>
+<sub>Illustrative photography, not application screenshots. Photos by [Lasse Jensen](https://unsplash.com/photos/a-computer-desk-with-a-monitor-keyboard-mouse-and-headphones-YhKpsFyH4AY) and [Nubelson Fernandes](https://unsplash.com/photos/black-headphones-on-black-computer-keyboard-OwkVgNw4oD4) on Unsplash. The application uses its own offline SVG product illustrations.</sub>
 
 ## What is the experiment?
 
@@ -27,10 +27,11 @@ Can four different programming styles solve the same problem and still agree on 
 
 - **Shop:** browse six products, add items, adjust quantities, remove products or clear the cart.
 - **Switch:** move between imperative, procedural, object-oriented and functional implementations without losing cart data.
-- **Watch:** totals, discount tiers and the progress indicator update as the cart changes.
+- **Explore:** step through four distinct visual models of the current cart calculation in the Engine room.
+- **Watch:** totals, discount tiers, comparison bars and the progress indicator update as the cart changes.
 - **Compare:** a live table recalculates the current cart with all four engines and reports whether their summaries match.
 
-Built with HTML, CSS and native JavaScript modules, with no external packages to install.
+The interface uses a warm ivory, forest and clay palette, with detailed product illustrations and responsive layouts. Built with HTML, CSS and native JavaScript modules, with no external packages to install.
 
 ## Run it
 
@@ -46,7 +47,7 @@ Open **[localhost:8000](http://localhost:8000)**.
 
 ## Follow the data
 
-[![Animated flow: a cart action reaches the selected engine, updates the cart and feeds four independent summary calculations before comparison](https://mermaid.ink/svg/pako:eJx1lE2PmzAQhv_KyHtpVaLwET6WQ7VfihSpUqLd3mAPgz3e0BqMjNm0ivLfK0gCzYHj-JnnnfHBPjKuBbGUSaUPfI_Gws-nvAZ4zHL2KAQswVClPwmW0JKFJXBFaHL2DuQ9LBbf4SnL2Rsp4pYEUP1R1pRC1wi09IWjsQ4gt6Wuv-bsvQ9-AvIH8bkX92hIQN8HbY1Nu9f20vcMFAx9myxnm6ohg7b8pImuBrrLcrYzmpPoDKqJhgPdZjnbFr-I24U2JdWWxNQSDS3rLGfrrh52HAM2QPFAX7OcPeuqQUMgdWeg7aoKTUktfANDtSBzUXZAyVnpqy3Q_VStgTx3Ksl7OALWZYX90BRapQ9wGog_S4JZspol4SyJZkk8S5JZcj9LPHcOcYVt-0ISBEnslAVZKpXeyVDGsnBaa_RvSu8Sfl8gOVwrbdI7Lwri8AoXh1LYfeo3f27iCtXRJYti6Uk5ZvlxlBThbdaNilVB5rqHlK6YXEzCwguubuwHhctv3KYzjRoHEyX_DY7CVcTHwSvfxyS6kT8MUX11PRkSH10viHnkXl23CN1AjC5shutO9e58h-lge1lsOlk7r-d5zGEVmQpLwdIjs3uq-n-gps4aVMyZfoQe722lfmBBqmWpRNXS6eQw7Kx--1tzllrTkcPOr_6lxA-D1fnw9A_wf28e?bgColor=!ffffff)](https://mermaid.live/edit#pako:eJx1lE2PmzAQhv_KyHtpVaLwET6WQ7VfihSpUqLd3mAPgz3e0BqMjNm0ivLfK0gCzYHj-JnnnfHBPjKuBbGUSaUPfI_Gws-nvAZ4zHL2KAQswVClPwmW0JKFJXBFaHL2DuQ9LBbf4SnL2Rsp4pYEUP1R1pRC1wi09IWjsQ4gt6Wuv-bsvQ9-AvIH8bkX92hIQN8HbY1Nu9f20vcMFAx9myxnm6ohg7b8pImuBrrLcrYzmpPoDKqJhgPdZjnbFr-I24U2JdWWxNQSDS3rLGfrrh52HAM2QPFAX7OcPeuqQUMgdWeg7aoKTUktfANDtSBzUXZAyVnpqy3Q_VStgTx3Ksl7OALWZYX90BRapQ9wGog_S4JZspol4SyJZkk8S5JZcj9LPHcOcYVt-0ISBEnslAVZKpXeyVDGsnBaa_RvSu8Sfl8gOVwrbdI7Lwri8AoXh1LYfeo3f27iCtXRJYti6Uk5ZvlxlBThbdaNilVB5rqHlK6YXEzCwguubuwHhctv3KYzjRoHEyX_DY7CVcTHwSvfxyS6kT8MUX11PRkSH10viHnkXl23CN1AjC5shutO9e58h-lge1lsOlk7r-d5zGEVmQpLwdIjs3uq-n-gps4aVMyZfoQe722lfmBBqmWpRNXS6eQw7Kx--1tzllrTkcPOr_6lxA-D1fnw9A_wf28e)
+[![Animated flow: a cart action reaches the selected engine, updates the cart and feeds four independent summary calculations before comparison](https://mermaid.ink/svg/pako:eJx1lE2PmzAQQP-K5VxalagJOCRwqLrJKlKkSol2e2t6MPaQ0PoDGbPbKsp_34EQUA5cEOM3bzweYS5UWAk0pbmy7-LMnSc_10dDyNOvI32SknwlDrR9A3ypwONTKODuSH8TmH-fTr-RNSa-ggLhQRIwp8JASupScg-fBNYLCBe-sOYzOk3hNYGwFTeNiDui1uSRyvCyOlvf5W0IRG3eDvN2ugTHffEGA2UtPSA9OCtA1o6rgS5auke6z_5gc1PrCjDY45AStylbTNnWpu2xL7AjsGzpC9KN1SW2SXJbO1LVWnMsVZEvOBkjwXXKgcDqpjTRnkAyRFsc1mwIcXIXwk2hebNpSiqcPbm2JBwl0Shho2QxSuJRshwlq1GSjBI89ggSilfVM-REQs5r5UleKJVO8jhnkAeVd_YvpJMkTmQSBsIq69JJyFgUrTo4fS-kP6dh-e-hXKZq6GoBAwGsr9XZD7UeVK4zcPc-Qoil6N1sEQvG7-5yxkSUPLhl7UrVb5xBIqGXlzEeKrrLi4jlUfwgnxyAubuQz2XWu_F8GbHF3Y0kg2jWu_idNscd4sPtDMPCvmtsWNkGL7f9aEA1OM0LSdML9WfQzX_AQO3xIiHs_wgNPnutfvAMVEXTnKsKrteA8trb1_9G0NS7GgJ6u_XPBT85rm-L1w_8eG3i?bgColor=!ffffff)](https://mermaid.live/edit#pako:eJx1lE2PmzAQQP-K5VxalagJOCRwqLrJKlKkSol2e2t6MPaQ0PoDGbPbKsp_34EQUA5cEOM3bzweYS5UWAk0pbmy7-LMnSc_10dDyNOvI32SknwlDrR9A3ypwONTKODuSH8TmH-fTr-RNSa-ggLhQRIwp8JASupScg-fBNYLCBe-sOYzOk3hNYGwFTeNiDui1uSRyvCyOlvf5W0IRG3eDvN2ugTHffEGA2UtPSA9OCtA1o6rgS5auke6z_5gc1PrCjDY45AStylbTNnWpu2xL7AjsGzpC9KN1SW2SXJbO1LVWnMsVZEvOBkjwXXKgcDqpjTRnkAyRFsc1mwIcXIXwk2hebNpSiqcPbm2JBwl0Shho2QxSuJRshwlq1GSjBI89ggSilfVM-REQs5r5UleKJVO8jhnkAeVd_YvpJMkTmQSBsIq69JJyFgUrTo4fS-kP6dh-e-hXKZq6GoBAwGsr9XZD7UeVK4zcPc-Qoil6N1sEQvG7-5yxkSUPLhl7UrVb5xBIqGXlzEeKrrLi4jlUfwgnxyAubuQz2XWu_F8GbHF3Y0kg2jWu_idNscd4sPtDMPCvmtsWNkGL7f9aEA1OM0LSdML9WfQzX_AQO3xIiHs_wgNPnutfvAMVEXTnKsKrteA8trb1_9G0NS7GgJ6u_XPBT85rm-L1w_8eG3i)
 
 *Animated architecture — click the diagram to open its interactive Mermaid editor, where you can zoom, pan and explore it.*
 
@@ -67,10 +68,10 @@ flowchart TD
     P --> R
     O --> R
     F --> R
-    classDef imperative fill:#e7f1ff,stroke:#2768b5,color:#183957
-    classDef procedural fill:#fff0df,stroke:#a85b13,color:#694018
-    classDef oop fill:#eee8ff,stroke:#6546c5,color:#413078
-    classDef functional fill:#e1f5ec,stroke:#137c60,color:#15513f
+    classDef imperative fill:#e4ece4,stroke:#244338,color:#244338
+    classDef procedural fill:#f2e6dc,stroke:#b56c4a,color:#704c39
+    classDef oop fill:#ebe9de,stroke:#766f43,color:#534f36
+    classDef functional fill:#eef1db,stroke:#617345,color:#3d4e30
     class I imperative
     class P procedural
     class O oop
@@ -92,18 +93,18 @@ The interface compares summaries for the current cart. Automated tests additiona
 
 These styles overlap: procedural programming is a form of imperative programming, and object methods can use imperative control flow. Each version emphasizes a different way to organize the same behavior.
 
-### Same action, four styles
+## Engine room
 
-Starting with `[{ id: "mouse", qty: 1 }]`, each engine handles `{ type: "add", id: "mouse" }` and returns `[{ id: "mouse", qty: 2 }]`. These shortened excerpts focus on the add operation; each engine also validates input and preserves the original cart snapshot.
+The visualization follows **your current cart**, rather than a fixed code sample. Select an engine, then use **Play walkthrough**, **Previous step**, **Next step** or **Reset walkthrough** to inspect the calculation.
 
-| Approach | Example of adding one mouse |
+| Engine | What you see |
 |---|---|
-| **Imperative** | `if (index === -1) next.push({ id: "mouse", qty: 1 });`<br>`else if (next[index].qty < MAX_QUANTITY) next[index].qty++;` |
-| **Procedural** | `addProduct(next, "mouse");`<br>The named procedure finds the item and changes or adds it. |
-| **Object-oriented** | `model.addProduct("mouse");`<br>The `ShoppingCart` object owns the cart items and updates them. |
-| **Functional** | `addProduct("mouse")(cart);`<br>The curried function returns a new cart using immutable array transformations. |
+| **Imperative** | The current line in a loop, the running subtotal and item count, then the discount branch. |
+| **Procedural** | A call hierarchy of named procedures, their inputs and the values they return. |
+| **Object-oriented** | A `ShoppingCart` composed of `CartItem` objects, with the selected discount rule and its behavior. |
+| **Functional** | Data flowing through pure transformations: line totals, reduction, discount selection and final summary. |
 
-The result is the same in every row. The comparison is about where the logic lives and how each style expresses the change.
+These are source-informed educational reconstructions of `summarize(cart)`, not an instrumented debugger or performance benchmark. The live comparison separately runs the actual engine functions and checks their results.
 
 <details>
 <summary><strong>Explore the shared engine API</strong></summary>
@@ -141,6 +142,7 @@ The [registry](scripts/engines.js) imports the implementations. The [UI controll
 <summary><strong>Look inside the object-oriented engine</strong></summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#e4ece4","primaryTextColor":"#244338","primaryBorderColor":"#8a9b87","lineColor":"#687d6e"}}}%%
 classDiagram
     ShoppingCart "1" *-- "0..*" CartItem : contains
     ShoppingCart ..> DiscountCalculator : selects a rule
@@ -183,6 +185,7 @@ classDiagram
 | €200 or more | **20%** | €205 → €164 |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"xyChart":{"plotColorPalette":"#244338"}}}}%%
 xychart-beta
     title "What you pay after the discount"
     x-axis "Cart subtotal (EUR)" ["90", "100", "180", "200", "205", "300"]
@@ -196,9 +199,9 @@ Prices use integer cents; discount amounts round to the nearest cent. Quantities
 
 ### A one-minute walkthrough
 
-The app opens with the demo cart already loaded. Use **Load demo cart** to restore it at any time.
+The app opens with the demo cart already loaded. Use **Restore demonstration cart** to restore it at any time.
 
-[![Animated discount walkthrough: EUR180 subtotal gives EUR162 after 10 percent off; adding a mouse raises the subtotal to EUR205 and unlocks 20 percent off for a EUR164 final price](https://mermaid.ink/svg/pako:eJx9kk9PwzAMxb-KlYkTnWjSdZ0ihNgYnBCHIU4rh_xxWEWaoDRloGnfHdF1mxCMo_2ef36WvCHKayScGOvXaiVChPtF6QCmy5LMsfagRIgcbp8WQCcpNK2MPgp7KcPFFU3PQFeN8q2LHBrxjr2vU-8qJ2w_OWYleQak18PhFcyWJZlqDd4h1L5tsLOfd06Wl-T5e_8MkHXum2VJHnB92LwjsjTvptjfEUb0d4RRT0Z6vQHhqlrEyjsOjfVr2HYKO6UoK5pmjgakbRFMZS0fYGGoMUkTg39FPmDFeCLzRHnrAx_QcVbksheH60rHFWdvHz9YLwHR7WHU5KgOMJoVapzuYanM00z_DxO1xNDDjDGpPiYTk1zSbA8rWCZTdRoG0-7IYz3bsY-Nm11ykpAaQy0qTfiGxBXW33_ksI1BWLJNiGijf_x0ivAYWkxI-6ZFxHklXoKod83tF95tzw4?bgColor=!ffffff)](https://mermaid.live/edit#pako:eJx9kk9PwzAMxb-KlYkTnWjSdZ0ihNgYnBCHIU4rh_xxWEWaoDRloGnfHdF1mxCMo_2ef36WvCHKayScGOvXaiVChPtF6QCmy5LMsfagRIgcbp8WQCcpNK2MPgp7KcPFFU3PQFeN8q2LHBrxjr2vU-8qJ2w_OWYleQak18PhFcyWJZlqDd4h1L5tsLOfd06Wl-T5e_8MkHXum2VJHnB92LwjsjTvptjfEUb0d4RRT0Z6vQHhqlrEyjsOjfVr2HYKO6UoK5pmjgakbRFMZS0fYGGoMUkTg39FPmDFeCLzRHnrAx_QcVbksheH60rHFWdvHz9YLwHR7WHU5KgOMJoVapzuYanM00z_DxO1xNDDjDGpPiYTk1zSbA8rWCZTdRoG0-7IYz3bsY-Nm11ykpAaQy0qTfiGxBXW33_ksI1BWLJNiGijf_x0ivAYWkxI-6ZFxHklXoKod83tF95tzw4)
+[![Animated discount walkthrough: EUR180 subtotal gives EUR162 after 10 percent off; adding a mouse raises the subtotal to EUR205 and unlocks 20 percent off for a EUR164 final price](https://mermaid.ink/svg/pako:eJx9kk9PwzAMxb-KFcSJTrRp2o0KTewPnBCHIU6MQ5q4W0WaTGnKQNO-O13bdUIwjvZ7_vlZ8o4II5EkJFNmK9bcOnhcLDXA5HVJ5lgYEHUvgfuXBQQjH8oqdcZxdZva63HgX4LMS2EqXVtK_oGdr1Efcs1VNxnTJXkDDO4GgzFMa_RESjAaoTBViY39qnHSqDYe9k8BaeOe1e4n3PabWyL1o2aK_h2BBb8jsI5cp9gB13nBXW50PVRfDvtGoecUoXhZzjGDVFUIWa5UcoEMBTKvdNa8Y3JBGQvDkSeMMravWnGwzaVbJ3Tz-YO1soj6CMMskGkPi4NhyKIjLJQMQ_9_GC9StB0soxhL0cPSKBaMH2FDn4nw5jwMJs2Rp3rask-NWZuceKRAW_BckmRH3BqLwx9prJzliuw9witnnr-0IImzFXqk2kjucJ7zleVF29x_A1OAzoQ?bgColor=!ffffff)](https://mermaid.live/edit#pako:eJx9kk9PwzAMxb-KFcSJTrRp2o0KTewPnBCHIU6MQ5q4W0WaTGnKQNO-O13bdUIwjvZ7_vlZ8o4II5EkJFNmK9bcOnhcLDXA5HVJ5lgYEHUvgfuXBQQjH8oqdcZxdZva63HgX4LMS2EqXVtK_oGdr1Efcs1VNxnTJXkDDO4GgzFMa_RESjAaoTBViY39qnHSqDYe9k8BaeOe1e4n3PabWyL1o2aK_h2BBb8jsI5cp9gB13nBXW50PVRfDvtGoecUoXhZzjGDVFUIWa5UcoEMBTKvdNa8Y3JBGQvDkSeMMravWnGwzaVbJ3Tz-YO1soj6CMMskGkPi4NhyKIjLJQMQ_9_GC9StB0soxhL0cPSKBaMH2FDn4nw5jwMJs2Rp3rask-NWZuceKRAW_BckmRH3BqLwx9prJzliuw9witnnr-0IImzFXqk2kjucJ7zleVF29x_A1OAzoQ)
 
 *Follow the animated arrows, or click to explore this sequence in the interactive diagram editor.*
 
@@ -209,7 +212,7 @@ The app opens with the demo cart already loaded. Use **Load demo cart** to resto
 | Switch through all four engines | €205 | 20% · €41 | **€164** |
 | Clear the cart | €0 | 0% · €0 | **€0** |
 
-Watch the discount progress indicator and the **All 4 engines agree** status as you go. This is the interactive part of the project: run the app to try the controls yourself.
+Watch the discount progress indicator and engine agreement status as you go. Then open the **Engine room** and compare how the same cart is calculated in each style.
 
 ## Check the results
 
@@ -217,7 +220,7 @@ Watch the discount progress indicator and the **All 4 engines agree** status as 
 npm test
 ```
 
-The suite covers **55 tests**: individual engine behavior, discount boundaries, invalid actions, quantity limits, unchanged input snapshots, cross-engine equivalence, and controller integration for both the source and offline demo.
+The automated suite covers engine behavior, discount boundaries, invalid actions, quantity limits, unchanged input snapshots, cross-engine equivalence, visual trace calculations, and controller integration for both the source and offline demo.
 
 See [implementation results](docs/RESULT.md) for the scenario breakdown. Controller integration tests use a DOM adapter; they do not replace a full browser layout check.
 
@@ -249,7 +252,7 @@ After changing the application source, rebuild the offline version with:
 npm run build:demo
 ```
 
-The README's photos and animated diagram load from external services. Its text and native Mermaid diagrams remain available if those images cannot load; some Markdown viewers display Mermaid source instead of rendering it.
+The application and standalone demo work without external assets. The README's photos and animated diagrams use external services; its text and native Mermaid diagrams remain available if those images cannot load.
 
 </details>
 

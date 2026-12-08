@@ -8,6 +8,8 @@ const stripModuleSyntax = source => source
 const names = ["imperative", "procedural", "oop", "functional"];
 const script = [
   stripModuleSyntax(read("scripts/catalog.js")),
+  "const productArt = (() => {\n" + stripModuleSyntax(read("scripts/product-art.js")) + "\nreturn productArt;\n})();",
+  "const { buildTrace, renderTrace } = (() => {\n" + stripModuleSyntax(read("scripts/visualizer.js")) + "\nreturn { buildTrace, renderTrace };\n})();",
   "const engines = {};",
   ...names.map(name =>
     'engines.' + name + ' = (() => {\n' + stripModuleSyntax(read("scripts/" + name + ".js")) +
@@ -16,6 +18,7 @@ const script = [
 ].join("\n\n");
 const html = read("index.html")
   .replace('<link rel="stylesheet" href="style.css">', "<style>\n" + read("style.css") + "\n</style>")
+  .replace('<link rel="stylesheet" href="visualizer.css">', "<style>\n" + read("visualizer.css") + "\n</style>")
   .replace('<script type="module" src="scripts/app.js"></script>', "")
   .replace("</body>", () => "<script>\n" + script + "\n</script>\n</body>");
 writeFileSync(new URL("ParadigmCart_Demo.html", import.meta.url), html);

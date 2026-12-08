@@ -27,6 +27,7 @@ function createDOM() {
     document,
     read(id) { return document.getElementById(id).textContent; },
     html(id) { return document.getElementById(id).innerHTML; },
+    disabled(id) { return document.getElementById(id).disabled; },
     click(dataset = {}, id = "") {
       click({ target: { closest: () => ({
         dataset, id, disabled: false, getAttribute: () => null
@@ -42,7 +43,20 @@ function verify(ui) {
     ui.click({ mode });
     assert.equal(ui.read("total"), "€162.00");
     assert.match(ui.html("mode-detail"), new RegExp("scripts/" + mode + ".js"));
+    assert.match(ui.html("paradigm-visual"), new RegExp("viz-scene-" + mode));
+    assert.equal(ui.disabled("trace-prev"), true);
+    ui.click({ trace: "next" });
+    assert.match(ui.read("trace-counter"), /Step 02/);
+    ui.click({ trace: "prev" });
+    assert.match(ui.read("trace-counter"), /Step 01/);
+    while (!ui.disabled("trace-next")) ui.click({ trace: "next" });
+    assert.match(ui.html("paradigm-visual"), /data-viz-kind="result"/);
+    assert.match(ui.html("paradigm-visual"), /<span>Payable<\/span><strong>€162\.00<\/strong>/);
+    ui.click({ trace: "reset" });
+    assert.match(ui.read("trace-counter"), /Step 01/);
+    ui.click({ trace: "next" });
     ui.click({ action: "add", id: "mouse" });
+    assert.match(ui.read("trace-counter"), /Step 01/);
     assert.equal(ui.read("total"), "€164.00");
     assert.equal(ui.read("rate"), "20%");
     ui.click({ action: "set", id: "mouse", qty: "2" });
