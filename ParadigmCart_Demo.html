@@ -45,6 +45,28 @@ h2{font-size:21px;letter-spacing:-.5px;margin:3px 0 0;line-height:1.2}
 .mode small{font-size:10px;color:var(--muted)}
 .mode-detail{display:flex;justify-content:space-between;gap:12px;background:var(--light-purple);border-radius:10px;padding:11px 15px;margin-top:10px;font-size:12px;color:#44318b}
 .mode-detail code{font-size:11px;font-weight:700;white-space:nowrap}
+.paradigm-visual{--visual:#6346c9;--visual-bg:#f0ecff;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px;box-shadow:0 5px 20px #29345108}
+.visual-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.visual-heading h3{font-size:17px;letter-spacing:-.3px;margin:3px 0}
+.visual-heading p{color:var(--muted);font-size:12px;margin:0}
+.visual-result{background:var(--visual-bg);color:var(--visual);font-size:11px;font-weight:750;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.visual-flow{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(130px,.7fr) 26px minmax(0,1fr);align-items:stretch;gap:8px}
+.visual-step{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfe;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.visual-label{font-size:9px;letter-spacing:1px;font-weight:800;color:var(--muted)}
+.visual-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650}
+.visual-item strong{margin-left:auto;color:var(--visual)}
+.visual-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--visual-bg);color:var(--visual)}
+.visual-icon svg{width:18px;height:18px;stroke-width:1.8}
+.action-step{align-items:center;text-align:center;background:var(--visual-bg);border-color:transparent}
+.action-step code{font-weight:750;color:var(--visual);font-size:12px}
+.flow-arrow{align-self:center;text-align:center;color:#9aa5b8;font-size:21px}
+.visual-explanation{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,1fr);gap:18px;align-items:stretch;margin-top:14px}
+.visual-explanation h4{font-size:12px;margin:0 0 5px}
+.visual-explanation p{font-size:11px;color:var(--muted);margin:0 0 7px}
+.visual-explanation ol{margin:0;padding-left:18px;font-size:11px;color:#39455b}
+.visual-explanation li{padding:2px 0}
+.visual-explanation pre{margin:0;min-width:0;overflow:auto;padding:12px 14px;border-radius:9px;background:#172238;color:#e5ebf5;font-size:10px;line-height:1.55;tab-size:2}
+.visual-explanation code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
 .workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start;margin:29px 0 26px}
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .product{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
@@ -105,8 +127,8 @@ tr.active-row{background:#f9f7ff}
 .pass{color:var(--green);font-weight:700}
 .fail{color:#b52a44;font-weight:700}
 .footer{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);padding-bottom:25px}
-@media(max-width:900px){.course{display:none}.workspace{grid-template-columns:1fr}.hero-stats{display:none}.mode-grid{grid-template-columns:repeat(2,1fr)}.cart-items{max-height:none}.product h3{min-height:0}}
-@media(max-width:540px){.shell{padding-left:15px;padding-right:15px}.hero{padding-top:26px}.hero h1{letter-spacing:-1.8px}.nav{height:62px}.nav .tag{display:none}.mode-detail{flex-direction:column;gap:5px}.product-grid{grid-template-columns:repeat(2,1fr)}.section-heading>.muted{display:none}.footer{flex-direction:column}.comparison{padding:12px}.product h3{min-height:34px}}
+@media(max-width:900px){.course{display:none}.workspace{grid-template-columns:1fr}.hero-stats{display:none}.mode-grid{grid-template-columns:repeat(2,1fr)}.cart-items{max-height:none}.product h3{min-height:0}.visual-explanation{grid-template-columns:1fr}}
+@media(max-width:540px){.shell{padding-left:15px;padding-right:15px}.hero{padding-top:26px}.hero h1{letter-spacing:-1.8px}.nav{height:62px}.nav .tag{display:none}.mode-detail{flex-direction:column;gap:5px}.product-grid{grid-template-columns:repeat(2,1fr)}.section-heading>.muted{display:none}.footer{flex-direction:column}.comparison{padding:12px}.product h3{min-height:34px}.paradigm-visual{padding:13px}.visual-heading{align-items:flex-start;flex-direction:column}.visual-flow{grid-template-columns:1fr;gap:6px}.flow-arrow{transform:rotate(90deg);font-size:18px;line-height:1}.visual-step{min-height:64px}.visual-explanation{grid-template-columns:minmax(0,1fr)}}
 
 </style>
   
@@ -126,6 +148,7 @@ tr.active-row{background:#f9f7ff}
       <div class="section-heading"><div><div class="eyebrow">01 · SELECT AN ENGINE</div><h2 id="paradigms-heading">Programming paradigms</h2></div><span class="muted">Switch without losing cart data</span></div>
       <div id="modes" class="mode-grid"></div>
       <div class="mode-detail" id="mode-detail"></div>
+      <div id="paradigm-visual" class="paradigm-visual" aria-live="polite"></div>
     </section>
     <section class="workspace">
       <div class="catalog"><div class="section-heading"><div><div class="eyebrow">02 · SHOP</div><h2>Product catalog</h2></div><span class="tag">6 products</span></div><div class="product-grid" id="products"></div></div>
@@ -454,10 +477,34 @@ return { update, summarize };
 
 
 const modes = [
-  { key: "imperative", title: "Imperative", subtitle: "Step by step", color: "#2768b5", bg: "#e7f1ff", detail: "Explicit loops, conditionals and mutable local variables." },
-  { key: "procedural", title: "Procedural", subtitle: "Reusable functions", color: "#a85b13", bg: "#fff0df", detail: "Smaller procedures for adding, removing, pricing and discounts." },
-  { key: "oop", title: "Object-oriented", subtitle: "Objects & classes", color: "#6546c5", bg: "#eee8ff", detail: "ShoppingCart and CartItem classes, private fields and polymorphic discount rules." },
-  { key: "functional", title: "Functional", subtitle: "Pure transformations", color: "#137c60", bg: "#e1f5ec", detail: "Pure functions, immutable updates, higher-order functions, composition and currying." }
+  {
+    key: "imperative", title: "Imperative", subtitle: "Step by step", color: "#2768b5", bg: "#e7f1ff",
+    detail: "Explicit loops, conditionals and mutable local variables.",
+    explanation: "The engine copies the cart, searches for the matching line, then changes the copy with an explicit assignment.",
+    steps: ["Copy the current cart", "Find the mouse line", "Increase its quantity in the copy"],
+    example: "if (index === -1) {\n  next.push({ id, qty: 1 });\n} else if (next[index].qty < MAX_QUANTITY) {\n  next[index].qty++;\n}"
+  },
+  {
+    key: "procedural", title: "Procedural", subtitle: "Reusable functions", color: "#a85b13", bg: "#fff0df",
+    detail: "Smaller procedures for adding, removing, pricing and discounts.",
+    explanation: "The update function prepares a copy, then delegates the add operation to a named procedure that finds and updates the item.",
+    steps: ["Copy the current cart", "Call addProduct(next, id)", "The procedure updates the copy"],
+    example: "function addProduct(cart, id) {\n  const index = findIndex(cart, id);\n  if (index === -1) cart.push({ id, qty: 1 });\n  else if (cart[index].qty < MAX_QUANTITY) {\n    cart[index].qty++;\n  }\n}"
+  },
+  {
+    key: "oop", title: "Object-oriented", subtitle: "Objects & classes", color: "#6546c5", bg: "#eee8ff",
+    detail: "ShoppingCart and CartItem classes, private fields and polymorphic discount rules.",
+    explanation: "The cart is represented by objects. ShoppingCart owns the add behavior, and CartItem controls its private quantity.",
+    steps: ["Build a ShoppingCart object", "Call model.addProduct(id)", "Return a plain snapshot of its items"],
+    example: "const model = new ShoppingCart(cart);\nmodel.addProduct(id);\nreturn model.snapshot();"
+  },
+  {
+    key: "functional", title: "Functional", subtitle: "Pure transformations", color: "#137c60", bg: "#e1f5ec",
+    detail: "Pure functions, immutable updates, higher-order functions, composition and currying.",
+    explanation: "A transformation returns a new cart array and a new item object, leaving the input cart unchanged.",
+    steps: ["Check whether the mouse is present", "map() creates an updated item", "Return a new cart array"],
+    example: "const addProduct = id => cart =>\n  cart.some(item => item.id === id)\n    ? cart.map(item => item.id === id\n      ? { ...item, qty: Math.min(MAX_QUANTITY, item.qty + 1) }\n      : item)\n    : [...cart, { id, qty: 1 }];"
+  }
 ];
 const art = {
   keyboard: ["#eaf0fc", "#536eb4", '<rect x="4" y="8" width="24" height="16" rx="3"/><path d="M8 12h2m3 0h2m3 0h2m3 0h1M8 16h2m3 0h2m3 0h2m3 0h1M9 20h14"/>'],
@@ -482,6 +529,27 @@ function renderModes() {
     '</strong><small>' + mode.subtitle + '</small></span></button>').join("");
   const mode = modes.find(item => item.key === active);
   $("mode-detail").innerHTML = '<span><strong>Active approach:</strong> ' + mode.detail + '</span><code>scripts/' + mode.key + '.js</code>';
+}
+
+function renderParadigmVisual() {
+  const mode = modes.find(item => item.key === active);
+  const exampleCart = [{ id: "mouse", qty: 1 }];
+  const result = engines[active].update(exampleCart, { type: "add", id: "mouse" });
+  const before = exampleCart.find(item => item.id === "mouse")?.qty || 0;
+  const after = result.find(item => item.id === "mouse")?.qty || 0;
+  const cartChip = qty => '<div class="visual-item"><span class="visual-icon">' + icon("mouse") +
+    '</span><span>Mouse</span><strong>× ' + qty + '</strong></div>';
+
+  $("paradigm-visual").style.cssText = "--visual:" + mode.color + ";--visual-bg:" + mode.bg;
+  $("paradigm-visual").innerHTML = '<div class="visual-heading"><div><div class="eyebrow">HOW IT WORKS</div>' +
+    '<h3>' + mode.title + ': add one mouse</h3><p>Follow the same example through the selected engine.</p></div>' +
+    '<span class="visual-result">Example result: ' + after + ' mice</span></div>' +
+    '<div class="visual-flow" aria-label="Cart update example"><div class="visual-step"><span class="visual-label">STARTING CART</span>' +
+    cartChip(before) + '</div><span class="flow-arrow" aria-hidden="true">→</span><div class="visual-step action-step">' +
+    '<span class="visual-label">ACTION</span><code>add("mouse")</code></div><span class="flow-arrow" aria-hidden="true">→</span>' +
+    '<div class="visual-step"><span class="visual-label">NEW CART</span>' + cartChip(after) + '</div></div>' +
+    '<div class="visual-explanation"><div><h4>What the ' + mode.title.toLowerCase() + ' engine does</h4><p>' + mode.explanation + '</p>' +
+    '<ol>' + mode.steps.map(step => '<li>' + step + '</li>').join("") + '</ol></div><pre><code>' + mode.example + '</code></pre></div>';
 }
 
 function renderCatalog() {
@@ -537,6 +605,7 @@ function renderComparison(expected) {
 function render() {
   const summary = engines[active].summarize(cart);
   renderModes();
+  renderParadigmVisual();
   renderCatalog();
   renderCart(summary);
   renderComparison(summary);

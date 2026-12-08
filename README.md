@@ -92,6 +92,19 @@ The interface compares summaries for the current cart. Automated tests additiona
 
 These styles overlap: procedural programming is a form of imperative programming, and object methods can use imperative control flow. Each version emphasizes a different way to organize the same behavior.
 
+### Same action, four styles
+
+Starting with `[{ id: "mouse", qty: 1 }]`, each engine handles `{ type: "add", id: "mouse" }` and returns `[{ id: "mouse", qty: 2 }]`. These shortened excerpts focus on the add operation; each engine also validates input and preserves the original cart snapshot.
+
+| Approach | Example of adding one mouse |
+|---|---|
+| **Imperative** | `if (index === -1) next.push({ id: "mouse", qty: 1 });`<br>`else if (next[index].qty < MAX_QUANTITY) next[index].qty++;` |
+| **Procedural** | `addProduct(next, "mouse");`<br>The named procedure finds the item and changes or adds it. |
+| **Object-oriented** | `model.addProduct("mouse");`<br>The `ShoppingCart` object owns the cart items and updates them. |
+| **Functional** | `addProduct("mouse")(cart);`<br>The curried function returns a new cart using immutable array transformations. |
+
+The result is the same in every row. The comparison is about where the logic lives and how each style expresses the change.
+
 <details>
 <summary><strong>Explore the shared engine API</strong></summary>
 
