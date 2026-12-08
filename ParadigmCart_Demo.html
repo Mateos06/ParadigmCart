@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One shopping cart, four JavaScript programming paradigms.">
+  <title>ParadigmCart | Programming Languages Paradigms</title>
+  <style>
+:root{--ink:#162139;--muted:#65718a;--purple:#6346c9;--purple-dark:#4e31b1;--line:#e1e6ef;--surface:#fff;--bg:#f5f7fb;--green:#167c60;--light-purple:#f0ecff;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button{font:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+button:focus-visible,a:focus-visible{outline:3px solid #aa99ff;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.45}
+button:active:not(:disabled){transform:translateY(1px)}
+.shell{max-width:1220px;margin:auto;padding:0 30px}
+.topbar{background:white;border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;gap:0;align-items:center;font-weight:800;font-size:21px;letter-spacing:-.9px;text-decoration:none;color:var(--ink)}
+.brand>span:last-child{color:var(--purple)}
+.brand-icon{width:35px;height:35px;display:grid;place-items:center;margin-right:9px;background:var(--purple);color:white;border-radius:10px}
+.brand-icon svg{width:20px}
+.course,.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:7px;background:#f1f4f8;padding:6px 11px;border-radius:20px;color:#536179;font-size:11px;font-weight:700;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#22a37e}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:36px 0 27px}
+.hero h1{font-size:clamp(38px,5vw,61px);line-height:1.02;letter-spacing:-3px;margin:8px 0 12px}
+.hero h1 span{color:var(--purple)}
+.hero p{max-width:540px;color:var(--muted);margin:0;font-size:15px}
+.hero-stats{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);padding:20px;border-radius:var(--radius)}
+.hero-stats>div{display:flex;flex-direction:column;min-width:85px}
+.hero-stats>div+div{border-left:1px solid var(--line);padding-left:14px}
+.hero-stats strong{font-size:26px;letter-spacing:-1px;color:var(--purple)}
+.hero-stats span{font-size:10px;color:var(--muted)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+h2{font-size:21px;letter-spacing:-.5px;margin:3px 0 0;line-height:1.2}
+.muted{color:var(--muted);font-size:12px}
+.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mode{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;text-align:left;gap:10px;align-items:center;background:white;color:var(--ink)}
+.mode:hover{border-color:#b6a7ed}
+.mode.active{border:2px solid var(--purple);padding:12px;background:#f9f7ff}
+.mode-number{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;flex:none;background:var(--mode-bg);color:var(--mode)}
+.mode strong,.mode small{display:block}
+.mode strong{font-size:13px}
+.mode small{font-size:10px;color:var(--muted)}
+.mode-detail{display:flex;justify-content:space-between;gap:12px;background:var(--light-purple);border-radius:10px;padding:11px 15px;margin-top:10px;font-size:12px;color:#44318b}
+.mode-detail code{font-size:11px;font-weight:700;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start;margin:29px 0 26px}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.product{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.product-art{height:90px;background:var(--art);border-radius:10px;display:grid;place-items:center;color:var(--art-ink)}
+.product-art svg{width:65px;height:65px;stroke-width:1.6}
+.product .category{font-size:10px;color:var(--muted);margin:10px 0 2px}
+.product h3{margin:0;font-size:13px;line-height:1.3;min-height:34px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:8px}
+.price{font-size:16px;letter-spacing:-.5px;font-weight:800}
+.add{border:none;border-radius:8px;background:var(--light-purple);color:var(--purple-dark);font-weight:750;padding:6px 9px;font-size:11px}
+.add:hover{background:#e2d9ff}
+.cart{padding:18px;background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 20px #29345107}
+.cart-heading{margin-bottom:16px}
+.count{font-size:12px;display:inline-grid;place-items:center;border-radius:20px;vertical-align:middle;min-width:24px;height:24px;background:var(--light-purple);color:var(--purple)}
+.text-button{border:0;background:none;color:var(--muted);padding:6px;font-size:12px;text-decoration:underline}
+.text-button:hover{color:var(--purple)}
+.cart-items{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow:auto}
+.cart-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:9px;align-items:center;border-bottom:1px solid #edf0f5;padding-bottom:10px}
+.cart-art{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--art);color:var(--art-ink)}
+.cart-art svg{width:28px;height:28px}
+.cart-name{font-size:12px;font-weight:750}
+.cart-unit{color:var(--muted);font-size:10px}
+.quantity{display:flex;align-items:center;gap:5px;margin-top:3px}
+.qty{border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);width:23px;height:23px;line-height:1;font-weight:700}
+.qty:hover:not(:disabled){background:var(--light-purple)}
+.quantity span{min-width:20px;text-align:center;font-size:11px}
+.remove{border:0;background:none;padding:0;color:var(--muted);font-size:10px;margin-left:5px}
+.remove:hover{color:#c33855}
+.line-price{font-weight:750;font-size:13px;white-space:nowrap}
+.empty{padding:30px 10px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.summary{margin-top:16px}
+.summary-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.summary-line strong{color:var(--ink)}
+.summary-line .savings{color:var(--green)}
+.discount-badge{background:#e4f6ee;color:var(--green);border-radius:5px;font-weight:700;font-size:10px;padding:3px 5px}
+.progress{height:5px;background:#edf0f5;border-radius:5px;overflow:hidden;margin-top:14px}
+.progress>div{height:100%;background:var(--purple);transition:width .2s}
+.hint{color:var(--muted);font-size:11px;margin:5px 0 13px;min-height:16px}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:13px 0 10px;font-weight:750}
+.total strong{font-size:26px;color:var(--purple);letter-spacing:-1px}
+.tier-list{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tier-list>div{text-align:center;background:#f6f7fb;border-radius:7px;padding:6px 2px}
+.tier-list strong,.tier-list span{display:block}
+.tier-list strong{font-size:14px}
+.tier-list span{font-size:9px;color:var(--muted)}
+.tier-list .selected{background:#e4f6ee;color:var(--green)}
+.secondary{background:white;color:var(--purple);border:1px solid #d8cef9;border-radius:8px;padding:8px 12px;font-weight:700;font-size:12px;margin-top:12px}
+.secondary:hover{background:var(--light-purple)}
+.full{width:100%}
+.comparison{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:24px}
+.comparison p{margin:5px 0 0}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #eef1f5}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px;background:#f8f9fc}
+tbody tr:last-child td{border-bottom:0}
+tr.active-row{background:#f9f7ff}
+.pass{color:var(--green);font-weight:700}
+.fail{color:#b52a44;font-weight:700}
+.footer{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);padding-bottom:25px}
+@media(max-width:900px){.course{display:none}.workspace{grid-template-columns:1fr}.hero-stats{display:none}.mode-grid{grid-template-columns:repeat(2,1fr)}.cart-items{max-height:none}.product h3{min-height:0}}
+@media(max-width:540px){.shell{padding-left:15px;padding-right:15px}.hero{padding-top:26px}.hero h1{letter-spacing:-1.8px}.nav{height:62px}.nav .tag{display:none}.mode-detail{flex-direction:column;gap:5px}.product-grid{grid-template-columns:repeat(2,1fr)}.section-heading>.muted{display:none}.footer{flex-direction:column}.comparison{padding:12px}.product h3{min-height:34px}}
+
+</style>
+  
+</head>
+<body>
+  <header class="topbar"><div class="shell nav">
+    <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l3 13h12l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg></span>Paradigm<span>Cart</span></a>
+    <span class="course">PROGRAMMING LANGUAGES PARADIGMS</span>
+    <span class="tag"><span class="dot"></span> Course project</span>
+  </div></header>
+  <main id="top" class="shell">
+    <section class="hero">
+      <div><div class="eyebrow">THE FOUR-PARADIGM EXPERIMENT</div><h1>One cart.<br><span>Four ways to code.</span></h1><p>Shop, apply automatic discounts, and compare four approaches to solving the exact same problem.</p></div>
+      <div class="hero-stats"><div><strong>04</strong><span>Paradigms</span></div><div><strong>01</strong><span>Shared interface</span></div><div><strong>100%</strong><span>Same expected output</span></div></div>
+    </section>
+    <section class="paradigms" aria-labelledby="paradigms-heading">
+      <div class="section-heading"><div><div class="eyebrow">01 · SELECT AN ENGINE</div><h2 id="paradigms-heading">Programming paradigms</h2></div><span class="muted">Switch without losing cart data</span></div>
+      <div id="modes" class="mode-grid"></div>
+      <div class="mode-detail" id="mode-detail"></div>
+    </section>
+    <section class="workspace">
+      <div class="catalog"><div class="section-heading"><div><div class="eyebrow">02 · SHOP</div><h2>Product catalog</h2></div><span class="tag">6 products</span></div><div class="product-grid" id="products"></div></div>
+      <aside class="cart" aria-labelledby="cart-heading">
+        <div class="section-heading cart-heading"><div><div class="eyebrow">03 · CALCULATE</div><h2 id="cart-heading">Your cart <span id="item-count" class="count">0</span></h2></div><button id="clear" class="text-button">Clear</button></div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="summary" aria-live="polite">
+          <div class="summary-line"><span>Subtotal</span><strong id="subtotal">€0.00</strong></div>
+          <div class="summary-line"><span>Discount <span id="rate" class="discount-badge">0%</span></span><strong id="discount" class="savings">−€0.00</strong></div>
+          <div class="progress"><div id="progress"></div></div>
+          <p id="discount-next" class="hint"></p>
+          <div class="total"><span>Final price</span><strong id="total">€0.00</strong></div>
+          <div class="tier-list"><div><strong>0%</strong><span>Below €100</span></div><div><strong>10%</strong><span>€100–199.99</span></div><div><strong>20%</strong><span>€200+</span></div></div>
+          <button id="demo" class="secondary full">Load demo cart</button>
+        </div>
+      </aside>
+    </section>
+    <section class="comparison">
+      <div class="section-heading"><div><div class="eyebrow">04 · VERIFY</div><h2>Live result comparison</h2><p class="muted">Each independent script receives the current cart and calculates its own result.</p></div><span id="agreement" class="tag" role="status"></span></div>
+      <div class="table-scroll"><table><thead><tr><th>Paradigm</th><th>Subtotal</th><th>Discount</th><th>Final price</th><th>Result</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span><strong>ParadigmCart</strong> · Metropolitan University of Tirana</span><span>Mateos Sharka &amp; Renato Zotaj</span></footer>
+<script>
+// Shared input data only. Each engine independently implements business logic.
+// Prices are integer cents to avoid floating-point errors.
+const products = Object.freeze([
+  { id: "keyboard", name: "Mechanical keyboard", price: 5000, category: "Accessories", icon: "keyboard" },
+  { id: "mouse", name: "Wireless mouse", price: 2500, category: "Accessories", icon: "mouse" },
+  { id: "headphones", name: "Studio headphones", price: 8000, category: "Audio", icon: "headphones" },
+  { id: "monitor", name: "Desk monitor", price: 15000, category: "Displays", icon: "monitor" },
+  { id: "speaker", name: "Portable speaker", price: 6500, category: "Audio", icon: "speaker" },
+  { id: "hub", name: "USB-C hub", price: 3500, category: "Accessories", icon: "hub" }
+].map(Object.freeze));
+
+const MAX_QUANTITY = 99;
+const DEMO_CART = Object.freeze([
+  { id: "keyboard", qty: 1 }, { id: "mouse", qty: 2 }, { id: "headphones", qty: 1 }
+].map(Object.freeze));
+
+
+const engines = {};
+
+engines.imperative = (() => {
+
+// Imperative: explicitly describe each operation and change local state.
+function update(cart, action) {
+  const next = [];
+  for (let i = 0; i < cart.length; i++) {
+    next.push({ id: cart[i].id, qty: cart[i].qty });
+  }
+
+  if (action.type === "clear") return [];
+  let valid = false;
+  for (let i = 0; i < products.length; i++) {
+    if (products[i].id === action.id) valid = true;
+  }
+  if (!valid) return next;
+
+  let index = -1;
+  for (let i = 0; i < next.length; i++) {
+    if (next[i].id === action.id) index = i;
+  }
+
+  if (action.type === "add") {
+    if (index === -1) next.push({ id: action.id, qty: 1 });
+    else if (next[index].qty < MAX_QUANTITY) next[index].qty++;
+  } else if (action.type === "remove") {
+    if (index !== -1) next.splice(index, 1);
+  } else if (action.type === "set" && Number.isInteger(action.qty)
+      && action.qty >= 0 && action.qty <= MAX_QUANTITY) {
+    if (index !== -1) {
+      if (action.qty === 0) next.splice(index, 1);
+      else next[index].qty = action.qty;
+    }
+  }
+  return next;
+}
+
+function summarize(cart) {
+  let subtotal = 0;
+  let count = 0;
+  for (let i = 0; i < cart.length; i++) {
+    for (let j = 0; j < products.length; j++) {
+      if (products[j].id === cart[i].id) {
+        subtotal += products[j].price * cart[i].qty;
+        count += cart[i].qty;
+        break;
+      }
+    }
+  }
+  let rate = 0;
+  if (subtotal >= 20000) rate = 20;
+  else if (subtotal >= 10000) rate = 10;
+  const discount = Math.round(subtotal * rate / 100);
+  return { subtotal, rate, discount, total: subtotal - discount, count };
+}
+
+return { update, summarize };
+})();
+
+engines.procedural = (() => {
+
+// Procedural: solve the problem through small, reusable procedures.
+function findProduct(id) {
+  for (const product of products) if (product.id === id) return product;
+}
+
+function findIndex(cart, id) {
+  for (let i = 0; i < cart.length; i++) if (cart[i].id === id) return i;
+  return -1;
+}
+
+function addProduct(cart, id) {
+  const index = findIndex(cart, id);
+  if (index === -1) cart.push({ id, qty: 1 });
+  else if (cart[index].qty < MAX_QUANTITY) cart[index].qty++;
+}
+
+function removeProduct(cart, id) {
+  const index = findIndex(cart, id);
+  if (index !== -1) cart.splice(index, 1);
+}
+
+function changeQuantity(cart, id, qty) {
+  if (!Number.isInteger(qty) || qty < 0 || qty > MAX_QUANTITY) return;
+  const index = findIndex(cart, id);
+  if (index === -1) return;
+  if (qty === 0) removeProduct(cart, id);
+  else cart[index].qty = qty;
+}
+
+function update(cart, action) {
+  const next = [];
+  for (const item of cart) next.push({ ...item });
+  if (action.type === "clear") return [];
+  if (!findProduct(action.id)) return next;
+
+  switch (action.type) {
+    case "add": addProduct(next, action.id); break;
+    case "remove": removeProduct(next, action.id); break;
+    case "set": changeQuantity(next, action.id, action.qty); break;
+  }
+  return next;
+}
+
+function calculateSubtotal(cart) {
+  let subtotal = 0;
+  for (const item of cart) subtotal += findProduct(item.id).price * item.qty;
+  return subtotal;
+}
+
+function countItems(cart) {
+  let count = 0;
+  for (const item of cart) count += item.qty;
+  return count;
+}
+
+function getDiscountRate(subtotal) {
+  if (subtotal >= 20000) return 20;
+  if (subtotal >= 10000) return 10;
+  return 0;
+}
+
+function calculateDiscount(subtotal, rate) {
+  return Math.round(subtotal * rate / 100);
+}
+
+function summarize(cart) {
+  const subtotal = calculateSubtotal(cart);
+  const rate = getDiscountRate(subtotal);
+  const discount = calculateDiscount(subtotal, rate);
+  return { subtotal, rate, discount, total: subtotal - discount, count: countItems(cart) };
+}
+
+return { update, summarize };
+})();
+
+engines.oop = (() => {
+
+// OOP: objects own data and behavior. Private fields protect the cart state.
+class CartItem {
+  #qty;
+  constructor(product, qty) {
+    this.product = product;
+    this.#qty = qty;
+  }
+  get id() { return this.product.id; }
+  get qty() { return this.#qty; }
+  set qty(value) {
+    if (Number.isInteger(value) && value >= 1 && value <= MAX_QUANTITY) this.#qty = value;
+  }
+  getTotal() { return this.product.price * this.#qty; }
+  toJSON() { return { id: this.id, qty: this.qty }; }
+}
+
+// Inheritance and polymorphism: each discount rule implements rate().
+class DiscountRule {
+  rate() { return 0; }
+  amount(subtotal) { return Math.round(subtotal * this.rate() / 100); }
+}
+class StandardDiscount extends DiscountRule {
+  rate() { return 10; }
+}
+class PremiumDiscount extends DiscountRule {
+  rate() { return 20; }
+}
+class DiscountCalculator {
+  static select(subtotal) {
+    if (subtotal >= 20000) return new PremiumDiscount();
+    if (subtotal >= 10000) return new StandardDiscount();
+    return new DiscountRule();
+  }
+}
+
+class ShoppingCart {
+  #items;
+  constructor(items) {
+    this.#items = items.map(item =>
+      new CartItem(products.find(product => product.id === item.id), item.qty));
+  }
+  #find(id) { return this.#items.find(item => item.id === id); }
+
+  addProduct(id) {
+    const product = products.find(product => product.id === id);
+    if (!product) return;
+    const item = this.#find(id);
+    if (item) item.qty++;
+    else this.#items.push(new CartItem(product, 1));
+  }
+  removeProduct(id) {
+    this.#items = this.#items.filter(item => item.id !== id);
+  }
+  changeQuantity(id, qty) {
+    const item = this.#find(id);
+    if (!item || !Number.isInteger(qty) || qty < 0 || qty > MAX_QUANTITY) return;
+    if (qty === 0) this.removeProduct(id);
+    else item.qty = qty;
+  }
+  clear() { this.#items = []; }
+  snapshot() { return this.#items.map(item => item.toJSON()); }
+
+  summarize() {
+    let subtotal = 0;
+    let count = 0;
+    for (const item of this.#items) {
+      subtotal += item.getTotal();
+      count += item.qty;
+    }
+    const rule = DiscountCalculator.select(subtotal);
+    const rate = rule.rate();             // Polymorphic method call.
+    const discount = rule.amount(subtotal);
+    return { subtotal, rate, discount, total: subtotal - discount, count };
+  }
+}
+
+function update(cart, action) {
+  const model = new ShoppingCart(cart);
+  switch (action.type) {
+    case "add": model.addProduct(action.id); break;
+    case "remove": model.removeProduct(action.id); break;
+    case "set": model.changeQuantity(action.id, action.qty); break;
+    case "clear": model.clear(); break;
+  }
+  return model.snapshot();
+}
+function summarize(cart) {
+  return new ShoppingCart(cart).summarize();
+}
+
+return { update, summarize };
+})();
+
+engines.functional = (() => {
+
+// FP: pure transformations, immutable updates, higher-order functions,
+// composition and currying. No input mutation or application state.
+const findProduct = id => products.find(product => product.id === id);
+const removeProduct = id => cart => cart.filter(item => item.id !== id);
+const validQty = qty => Number.isInteger(qty) && qty >= 0 && qty <= MAX_QUANTITY;
+
+const addProduct = id => cart =>
+  !findProduct(id) ? cart :
+  cart.some(item => item.id === id)
+    ? cart.map(item => item.id === id
+      ? { ...item, qty: Math.min(MAX_QUANTITY, item.qty + 1) } : item)
+    : [...cart, { id, qty: 1 }];
+
+const changeQuantity = (id, qty) => cart =>
+  !validQty(qty) ? cart :
+  qty === 0 ? removeProduct(id)(cart) :
+  cart.map(item => item.id === id ? { ...item, qty } : item);
+
+const update = (cart, action) => {
+  const operations = {
+    add: addProduct(action.id),
+    remove: removeProduct(action.id),
+    set: changeQuantity(action.id, action.qty),
+    clear: () => []
+  };
+  // Return a fresh snapshot, even for an unrecognized operation.
+  const operation = Object.hasOwn(operations, action.type) ? operations[action.type] : items => items;
+  return operation(cart).map(item => ({ ...item }));
+};
+
+const pipe = (...functions) => input =>
+  functions.reduce((value, fn) => fn(value), input);
+const lineTotal = item => findProduct(item.id).price * item.qty;
+const sum = values => values.reduce((total, value) => total + value, 0);
+const calculateSubtotal = pipe(cart => cart.map(lineTotal), sum);
+const countItems = pipe(cart => cart.map(item => item.qty), sum);
+const discountRate = subtotal => subtotal >= 20000 ? 20 : subtotal >= 10000 ? 10 : 0;
+const discountAmount = rate => subtotal => Math.round(subtotal * rate / 100);
+
+const summarize = cart => {
+  const subtotal = calculateSubtotal(cart);
+  const rate = discountRate(subtotal);
+  const discount = discountAmount(rate)(subtotal);
+  return { subtotal, rate, discount, total: subtotal - discount, count: countItems(cart) };
+};
+
+return { update, summarize };
+})();
+
+// Shared presentation layer: no discount or cart business logic here.
+
+
+const modes = [
+  { key: "imperative", title: "Imperative", subtitle: "Step by step", color: "#2768b5", bg: "#e7f1ff", detail: "Explicit loops, conditionals and mutable local variables." },
+  { key: "procedural", title: "Procedural", subtitle: "Reusable functions", color: "#a85b13", bg: "#fff0df", detail: "Smaller procedures for adding, removing, pricing and discounts." },
+  { key: "oop", title: "Object-oriented", subtitle: "Objects & classes", color: "#6546c5", bg: "#eee8ff", detail: "ShoppingCart and CartItem classes, private fields and polymorphic discount rules." },
+  { key: "functional", title: "Functional", subtitle: "Pure transformations", color: "#137c60", bg: "#e1f5ec", detail: "Pure functions, immutable updates, higher-order functions, composition and currying." }
+];
+const art = {
+  keyboard: ["#eaf0fc", "#536eb4", '<rect x="4" y="8" width="24" height="16" rx="3"/><path d="M8 12h2m3 0h2m3 0h2m3 0h1M8 16h2m3 0h2m3 0h2m3 0h1M9 20h14"/>'],
+  mouse: ["#f0edfb", "#7965b7", '<rect x="9" y="3" width="14" height="26" rx="7"/><path d="M16 3v12M9 14h14"/><path d="M16 6v4" stroke-width="2.5"/>'],
+  headphones: ["#e6f4ef", "#418f79", '<path d="M5 18v-4a11 11 0 0 1 22 0v4"/><rect x="4" y="15" width="7" height="12" rx="3"/><rect x="21" y="15" width="7" height="12" rx="3"/>'],
+  monitor: ["#e7edf8", "#536c9c", '<rect x="3" y="5" width="26" height="18" rx="2"/><path d="M16 23v5M10 28h12M3 19h26"/>'],
+  speaker: ["#fff1de", "#b37a31", '<rect x="8" y="3" width="16" height="26" rx="4"/><circle cx="16" cy="10" r="2.5"/><circle cx="16" cy="20" r="5"/>'],
+  hub: ["#f1eaf9", "#895ca9", '<rect x="4" y="10" width="23" height="13" rx="3"/><path d="M27 16h3V5h-5M8 15h4v4H8zM15 15h4v4h-4zM22 15h2"/>']
+};
+const $ = id => document.getElementById(id);
+const money = cents => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(cents / 100);
+const icon = key => '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + art[key][2] + '</svg>';
+const artStyle = key => '--art:' + art[key][0] + ';--art-ink:' + art[key][1];
+let active = "imperative";
+let cart = DEMO_CART.map(item => ({ ...item }));
+
+function renderModes() {
+  $("modes").innerHTML = modes.map(mode =>
+    '<button class="mode ' + (mode.key === active ? "active" : "") + '" data-mode="' + mode.key +
+    '" aria-pressed="' + (mode.key === active) + '" style="--mode:' + mode.color + ';--mode-bg:' + mode.bg + '">' +
+    '<span class="mode-number">' + String(modes.indexOf(mode) + 1).padStart(2, "0") + '</span><span><strong>' + mode.title +
+    '</strong><small>' + mode.subtitle + '</small></span></button>').join("");
+  const mode = modes.find(item => item.key === active);
+  $("mode-detail").innerHTML = '<span><strong>Active approach:</strong> ' + mode.detail + '</span><code>scripts/' + mode.key + '.js</code>';
+}
+
+function renderCatalog() {
+  $("products").innerHTML = products.map(product => {
+    const full = cart.find(item => item.id === product.id)?.qty === MAX_QUANTITY;
+    return '<article class="product"><div class="product-art" style="' + artStyle(product.icon) + '">' + icon(product.icon) +
+      '</div><div class="category">' + product.category + '</div><h3>' + product.name + '</h3><div class="product-bottom"><span class="price">' +
+      money(product.price) + '</span><button class="add" data-action="add" data-id="' + product.id + '" aria-label="Add ' + product.name +
+      '" ' + (full ? "disabled" : "") + '>+ Add</button></div></article>';
+  }).join("");
+}
+
+function renderCart(summary) {
+  $("item-count").textContent = summary.count;
+  $("clear").disabled = cart.length === 0;
+  $("cart-items").innerHTML = cart.length ? cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    return '<div class="cart-row"><div class="cart-art" style="' + artStyle(product.icon) + '">' + icon(product.icon) +
+      '</div><div><div class="cart-name">' + product.name + '</div><div class="cart-unit">' + money(product.price) +
+      ' each</div><div class="quantity"><button class="qty" data-action="set" data-id="' + item.id + '" data-qty="' + (item.qty - 1) +
+      '" aria-label="Decrease ' + product.name + '">−</button><span>' + item.qty + '</span><button class="qty" data-action="set" data-id="' +
+      item.id + '" data-qty="' + (item.qty + 1) + '" aria-label="Increase ' + product.name + '" ' + (item.qty === MAX_QUANTITY ? "disabled" : "") +
+      '>+</button><button class="remove" data-action="remove" data-id="' + item.id +
+      '" aria-label="Remove ' + product.name + '">Remove</button></div></div><div class="line-price">' + money(product.price * item.qty) + '</div></div>';
+  }).join("") : '<div class="empty">Your cart is empty.<br>Add a product to get started.</div>';
+  $("subtotal").textContent = money(summary.subtotal);
+  $("rate").textContent = summary.rate + "%";
+  $("discount").textContent = "−" + money(summary.discount);
+  $("total").textContent = money(summary.total);
+  $("progress").style.width = Math.min(100, summary.subtotal / 200) + "%";
+  $("discount-next").textContent = summary.rate === 20 ? "Maximum discount unlocked!" :
+    "Add " + money((summary.rate === 0 ? 10000 : 20000) - summary.subtotal) + " to unlock " + (summary.rate === 0 ? "10%" : "20%") + " off.";
+  document.querySelectorAll(".tier-list > div").forEach((tier, i) =>
+    tier.classList.toggle("selected", summary.rate === i * 10));
+}
+
+function renderComparison(expected) {
+  let allAgree = true;
+  $("comparison").innerHTML = modes.map(mode => {
+    const result = engines[mode.key].summarize(cart);
+    const same = Object.keys(expected).every(key => expected[key] === result[key]);
+    allAgree = allAgree && same;
+    return '<tr class="' + (mode.key === active ? "active-row" : "") + '"><td><strong>' + mode.title +
+      '</strong>' + (mode.key === active ? ' <span class="muted">· active</span>' : '') + '</td><td>' +
+      money(result.subtotal) + '</td><td>' + result.rate + '% · ' + money(result.discount) +
+      '</td><td><strong>' + money(result.total) + '</strong></td><td class="' + (same ? "pass" : "fail") +
+      '">' + (same ? "Matches" : "Mismatch") + '</td></tr>';
+  }).join("");
+  $("agreement").textContent = allAgree ? "✓ All 4 engines agree" : "⚠ Results differ";
+  $("agreement").className = "tag " + (allAgree ? "pass" : "fail");
+}
+
+function render() {
+  const summary = engines[active].summarize(cart);
+  renderModes();
+  renderCatalog();
+  renderCart(summary);
+  renderComparison(summary);
+}
+
+function dispatch(action) {
+  cart = engines[active].update(cart, action);
+  render();
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  if (button.dataset.mode) {
+    active = button.dataset.mode;
+    render();
+    document.querySelector('[data-mode="' + active + '"]').focus();
+  } else if (button.dataset.action) {
+    const action = { type: button.dataset.action, id: button.dataset.id, qty: Number(button.dataset.qty) };
+    dispatch(action);
+    // Preserve focus when the catalog/cart is rebuilt.
+    const candidates = Array.from(document.querySelectorAll('[data-action="' + action.type + '"][data-id="' + action.id + '"]'));
+    const next = candidates.find(candidate => candidate.getAttribute("aria-label") === button.getAttribute("aria-label"));
+    if (next && !next.disabled) next.focus();
+    else $("demo").focus();
+  } else if (button.id === "clear") {
+    dispatch({ type: "clear" });
+    $("demo").focus();
+  } else if (button.id === "demo") {
+    dispatch({ type: "clear" });
+    for (const item of DEMO_CART) {
+      cart = engines[active].update(cart, { type: "add", id: item.id });
+      cart = engines[active].update(cart, { type: "set", id: item.id, qty: item.qty });
+    }
+    render();
+  }
+});
+
+render();
+
+</script>
+</body>
+</html>

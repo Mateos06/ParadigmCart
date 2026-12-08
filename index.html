@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One shopping cart, four JavaScript programming paradigms.">
+  <title>ParadigmCart | Programming Languages Paradigms</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="scripts/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell nav">
+    <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l3 13h12l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg></span>Paradigm<span>Cart</span></a>
+    <span class="course">PROGRAMMING LANGUAGES PARADIGMS</span>
+    <span class="tag"><span class="dot"></span> Course project</span>
+  </div></header>
+  <main id="top" class="shell">
+    <section class="hero">
+      <div><div class="eyebrow">THE FOUR-PARADIGM EXPERIMENT</div><h1>One cart.<br><span>Four ways to code.</span></h1><p>Shop, apply automatic discounts, and compare four approaches to solving the exact same problem.</p></div>
+      <div class="hero-stats"><div><strong>04</strong><span>Paradigms</span></div><div><strong>01</strong><span>Shared interface</span></div><div><strong>100%</strong><span>Same expected output</span></div></div>
+    </section>
+    <section class="paradigms" aria-labelledby="paradigms-heading">
+      <div class="section-heading"><div><div class="eyebrow">01 · SELECT AN ENGINE</div><h2 id="paradigms-heading">Programming paradigms</h2></div><span class="muted">Switch without losing cart data</span></div>
+      <div id="modes" class="mode-grid"></div>
+      <div class="mode-detail" id="mode-detail"></div>
+    </section>
+    <section class="workspace">
+      <div class="catalog"><div class="section-heading"><div><div class="eyebrow">02 · SHOP</div><h2>Product catalog</h2></div><span class="tag">6 products</span></div><div class="product-grid" id="products"></div></div>
+      <aside class="cart" aria-labelledby="cart-heading">
+        <div class="section-heading cart-heading"><div><div class="eyebrow">03 · CALCULATE</div><h2 id="cart-heading">Your cart <span id="item-count" class="count">0</span></h2></div><button id="clear" class="text-button">Clear</button></div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="summary" aria-live="polite">
+          <div class="summary-line"><span>Subtotal</span><strong id="subtotal">€0.00</strong></div>
+          <div class="summary-line"><span>Discount <span id="rate" class="discount-badge">0%</span></span><strong id="discount" class="savings">−€0.00</strong></div>
+          <div class="progress"><div id="progress"></div></div>
+          <p id="discount-next" class="hint"></p>
+          <div class="total"><span>Final price</span><strong id="total">€0.00</strong></div>
+          <div class="tier-list"><div><strong>0%</strong><span>Below €100</span></div><div><strong>10%</strong><span>€100–199.99</span></div><div><strong>20%</strong><span>€200+</span></div></div>
+          <button id="demo" class="secondary full">Load demo cart</button>
+        </div>
+      </aside>
+    </section>
+    <section class="comparison">
+      <div class="section-heading"><div><div class="eyebrow">04 · VERIFY</div><h2>Live result comparison</h2><p class="muted">Each independent script receives the current cart and calculates its own result.</p></div><span id="agreement" class="tag" role="status"></span></div>
+      <div class="table-scroll"><table><thead><tr><th>Paradigm</th><th>Subtotal</th><th>Discount</th><th>Final price</th><th>Result</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span><strong>ParadigmCart</strong> · Metropolitan University of Tirana</span><span>Mateos Sharka &amp; Renato Zotaj</span></footer>
+</body>
+</html>
