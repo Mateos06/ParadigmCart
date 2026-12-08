@@ -11,7 +11,7 @@ Switch the programming style. Keep the cart. Compare the results.
 ![Node.js](https://img.shields.io/badge/Node.js-20%2B-417E38?logo=nodedotjs&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-2768B5)
 
-**[Try it online](https://paradigmcart.netlify.app/) [Try it locally](#run-it) · [Follow the data](#follow-the-data) · [Compare the code](#four-approaches-one-contract) · [Explore the discounts](#discounts-you-can-see)**
+**[Try it online](https://paradigmcart.netlify.app/) · [Try it locally](#run-it) · [Follow the data](#follow-the-data) · [Compare the code](#four-approaches-one-contract) · [Explore the discounts](#discounts-you-can-see)**
 
 </div>
 
